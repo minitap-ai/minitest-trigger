@@ -76,7 +76,7 @@ outputs:
 runs:
   using: 'composite'
   steps:
-    - uses: astral-sh/setup-uv@v10.4.0
+    - uses: astral-sh/setup-uv@v10.4.2
       with:
         enable-cache: false
     - id: run
