@@ -159,7 +159,7 @@ export interface RunTarget {
   deviceType?: 'phone' | 'tablet' | 'tv'
   deviceModels?: string[]
   osVersion?: string
-  browser?: 'chrome' | 'edge' | 'firefox'
+  browser?: 'chrome' | 'edge' | 'firefox' | 'safari'
   browserVersionRequested?: string
   viewport?: 'pc' | 'tablet' | 'mobile'
 }

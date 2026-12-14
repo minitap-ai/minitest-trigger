@@ -11,6 +11,7 @@ describe('parseTargets', () => {
         platform=ios,backend=physical,model=iPhone 13,os=26.1
         platform=web,browser=Chrome,version=157,viewport=desktop
         platform=web,browser=firefox,viewport=mobile
+        platform=web,browser=Safari,viewport=desktop
         platform=web
       `),
     ).toEqual([
@@ -30,6 +31,7 @@ describe('parseTargets', () => {
         viewport: 'pc',
       },
       { platform: 'web', browser: 'firefox', viewport: 'mobile' },
+      { platform: 'web', browser: 'safari', viewport: 'pc' },
       { platform: 'web' },
     ])
   })
@@ -46,6 +48,14 @@ describe('parseTargets', () => {
     [
       'platform=web,browser=chrome,version=157,viewport=mobile',
       '`version` is not available on a mobile screen',
+    ],
+    [
+      'platform=web,browser=safari,viewport=mobile',
+      'Safari on a phone is an iPhone, `platform=ios`',
+    ],
+    [
+      'platform=web,browser=safari,viewport=desktop,version=27',
+      '`version` does not apply to Safari',
     ],
     ['platform=ios,device=tv', '`device=tv` is only available on android'],
     ['platform=android,device=tv,os=14', '`os` is not available on a TV'],

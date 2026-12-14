@@ -84,9 +84,9 @@ For native iPad runs, an iPhone-only build may run in compatibility mode (`table
 | `device`   | `phone`, `tablet`, `tv`         | cloud `ios`, `android` | Default `phone`. `tv` is Android only. |
 | `model`    | farm model, e.g. `iPhone 13`    | `backend=physical` | The exact farm model to lease. Without it, any farm phone of the platform. |
 | `os`       | OS version, e.g. `26`, `27`, `15` | `ios`, `android` | Default: Minitest's pick. A cloud device takes the major (`27.0` is read as `27`); a physical phone keeps the exact version and needs `model`. Not on a TV. |
-| `browser`  | `chrome`, `edge`, `firefox`     | `web`           | Without it, a `platform=web` line runs the app's default web targets. |
-| `version`  | browser major, e.g. `157`       | `web` with `browser` | Not on `viewport=mobile`. |
-| `viewport` | `desktop`, `tablet`, `mobile`   | `web`           | Default `desktop`. |
+| `browser`  | `chrome`, `edge`, `firefox`, `safari` | `web`     | Without it, a `platform=web` line runs the app's default web targets. `safari` is Safari on macOS, for workspaces with Safari enabled. |
+| `version`  | browser major, e.g. `157`       | `web` with `browser` | Not on `viewport=mobile`, not for `safari` (its version follows the macOS machine). |
+| `viewport` | `desktop`, `tablet`, `mobile`   | `web`           | Default `desktop`. `safari` takes `desktop` or `tablet`: Safari on a phone is an iPhone (`platform=ios`). |
 
 Keys and enum values are case-insensitive. A malformed line, an unknown key or the same target listed twice fails the step before anything is uploaded.
 

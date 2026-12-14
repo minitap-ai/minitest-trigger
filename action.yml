@@ -49,8 +49,8 @@ inputs:
     description: >-
       Every device and browser the run executes on, one per line. Each line is a comma-separated list of key=value pairs:
       `platform` (ios, android or web; required), `backend` (cloud or physical; default cloud), `device` (phone, tablet or tv),
-      `model` (exact farm model; physical only), `os` (OS major, e.g. 27), `browser` (chrome, edge or firefox),
-      `version` (browser major, e.g. 157) and `viewport` (desktop, tablet or mobile).
+      `model` (exact farm model; physical only), `os` (OS major, e.g. 27), `browser` (chrome, edge, firefox or safari),
+      `version` (browser major, e.g. 157; not for safari) and `viewport` (desktop, tablet or mobile; safari: desktop or tablet).
       Example: "platform=ios,os=26" and "platform=web,browser=chrome,version=157,viewport=desktop".
       When set, it replaces `ios-device-type`, `android-device-type`, `run-web` and `web-targets` (setting them too fails the step);
       the platforms are the ones it lists, `run-ios` / `run-android` may only stay true, and builds still come from `ios-build-path` / `android-build-path`.
