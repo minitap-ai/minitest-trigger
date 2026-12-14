@@ -16,7 +16,7 @@ const CHOICES: Partial<Record<Key, readonly string[]>> = {
   platform: ['ios', 'android', 'web'],
   backend: ['cloud', 'physical'],
   device: ['phone', 'tablet', 'tv'],
-  browser: ['chrome', 'edge', 'firefox'],
+  browser: ['chrome', 'edge', 'firefox', 'safari'],
   viewport: ['desktop', 'tablet', 'mobile'],
 }
 
@@ -100,6 +100,18 @@ function toTarget(line: string, fields: Map<Key, string>): RunTarget {
       if (fields.has(key)) {
         throw invalid(line, `\`${key}\` only applies to ios and android`)
       }
+    }
+    if (browser === 'safari' && viewport === 'mobile') {
+      throw invalid(
+        line,
+        '`browser=safari` runs on macOS (`viewport=desktop` or `tablet`): Safari on a phone is an iPhone, `platform=ios`',
+      )
+    }
+    if (browser === 'safari' && version) {
+      throw invalid(
+        line,
+        '`version` does not apply to Safari: it follows the macOS machine',
+      )
     }
     if (version && !browser) {
       throw invalid(line, '`version` needs a `browser`')
